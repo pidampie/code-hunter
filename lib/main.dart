@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import 'screens/landing_page_screen.dart';
+import 'screens/splash_screen.dart';
 import 'utils/audio_manager.dart';
-import 'utils/global_state.dart'; // PASTI KAN INI DI-IMPORT
+import 'utils/global_state.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -44,7 +45,7 @@ class MyApp extends StatelessWidget {
           child: child!,
         );
       },
-      home: const LandingPageScreen(),
+      home: const SplashScreen(nextScreen: LandingPageScreen()),
     );
   }
 }
