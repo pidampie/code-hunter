@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-// Alias tipe data agar tidak terpotong saat proses salin-tempel
+// Alias tipe data agar aman saat proses salin-tempel
 typedef ChallengeData = Map<String, dynamic>;
 
 class GlobalState {
@@ -12,87 +12,82 @@ class GlobalState {
 
   late SharedPreferences prefs;
 
-  // Nilai default koin sebelum data dimuat
+  // Data ekonomi dan kepemilikan karakter
   int playerCoins = 1500;
-
-  // Daftar nama pahlawan yang sudah dibeli (STEVIE gratis)
   List<String> unlockedHeroes = ['STEVIE'];
 
-  // Karakter yang sedang aktif digunakan (Minggu Ke-10)
+  // Karakter aktif yang digunakan pada menu dan arena permainan
   String selectedHeroName = 'STEVIE';
   String selectedHeroAsset = 'assets/images/player/char_1.png';
 
-  // Path otomatis khusus Flame Engine (menghapus prefix 'assets/images/')
+  // Penghitung jawaban kuis benar beruntun untuk misi harian
+  int quizStreak = 0;
+
+  // Path aset khusus Flame Engine (tanpa awalan 'assets/images/')
   String get selectedHeroFlameAsset =>
       selectedHeroAsset.replaceFirst('assets/images/', '');
 
-  // Daftar Tantangan Harian
+  // Daftar Misi Harian (status: 0 = berlangsung, 1 = siap klaim, 2 = sudah diklaim)
   final List<ChallengeData> challenges = [
     {
-      'title': 'Kutu Buku Harian',
-      'desc':
-          'Baca dan selesaikan 1 modul materi pembelajaran apapun hari ini.',
+      'title': 'Literasi Algoritma',
+      'desc': 'Selesaikan pembacaan 1 modul materi pemrograman dasar hari ini.',
       'reward': 50,
-      'current_progress': 1,
+      'current_progress': 0,
       'max_progress': 1,
-      'status': 1,
+      'status': 0,
       'color': const Color(0xFFF59E0B),
       'icon': Icons.menu_book_rounded,
     },
     {
-      'title': 'Pemburu Bug Level 3',
-      'desc': 'Selesaikan arena petualangan Level 3 tanpa nyawa habis.',
+      'title': 'Ketuntasan Level 3',
+      'desc': 'Selesaikan arena Level 3 tanpa kehilangan seluruh nyawa.',
       'reward': 100,
       'current_progress': 0,
       'max_progress': 1,
       'status': 0,
       'color': const Color(0xFF3B82F6),
-      'icon': Icons.pest_control_rounded,
+      'icon': Icons.flag_rounded,
     },
     {
-      'title': 'Ahli Logika Dasar',
-      'desc': 'Jawab 5 pertanyaan kuis berturut-turut dengan benar.',
+      'title': 'Konsistensi Logika',
+      'desc': 'Jawab 5 soal evaluasi kuis secara beruntun dengan benar.',
       'reward': 150,
-      'current_progress': 3,
+      'current_progress': 0,
       'max_progress': 5,
       'status': 0,
       'color': const Color(0xFF8B5CF6),
-      'icon': Icons.lightbulb_rounded,
+      'icon': Icons.psychology_rounded,
     },
     {
-      'title': 'Absensi Petualang',
-      'desc': 'Login ke dalam game Code Hunter.',
+      'title': 'Kehadiran Harian',
+      'desc': 'Akses sesi pembelajaran pada aplikasi Code Hunter.',
       'reward': 20,
       'current_progress': 1,
       'max_progress': 1,
-      'status': 2,
+      'status': 1,
       'color': const Color(0xFF10B981),
-      'icon': Icons.login_rounded,
+      'icon': Icons.verified_user_rounded,
     },
   ];
 
   // =========================================================
-  // FUNGSI INISIALISASI (DIPANGGIL SAAT APLIKASI PERTAMA BUKA)
+  // INISIALISASI PENYIMPANAN LOKAL
   // =========================================================
   Future<void> init() async {
     prefs = await SharedPreferences.getInstance();
 
-    // 1. Muat Koin (Jika pengguna baru, beri 1500 koin)
     playerCoins = prefs.getInt('playerCoins') ?? 1500;
-
-    // 2. Muat Pahlawan yang Terbuka
     unlockedHeroes = prefs.getStringList('unlockedHeroes') ?? ['STEVIE'];
-
-    // 3. Muat Pahlawan yang Sedang Dipakai
     selectedHeroName = prefs.getString('selectedHeroName') ?? 'STEVIE';
     selectedHeroAsset =
         prefs.getString('selectedHeroAsset') ??
         'assets/images/player/char_1.png';
+    quizStreak = prefs.getInt('quizStreak') ?? 0;
 
-    // 4. Muat Progres Tantangan Harian
-    String? challengesData = prefs.getString('challengesData');
+    final String? challengesData = prefs.getString('challengesData');
     if (challengesData != null) {
-      List<dynamic> decoded = jsonDecode(challengesData);
+      final List<dynamic> decoded = jsonDecode(challengesData);
       for (int i = 0; i < decoded.length; i++) {
         if (i < challenges.length) {
           challenges[i]['current_progress'] = decoded[i]['current_progress'];
@@ -103,9 +98,8 @@ class GlobalState {
   }
 
   // =========================================================
-  // FUNGSI TRANSAKSI DAN PENYIMPANAN PERMANEN
+  // TRANSAKSI KOIN DAN KARAKTER
   // =========================================================
-
   bool spendCoins(int amount) {
     if (playerCoins >= amount) {
       playerCoins -= amount;
@@ -131,12 +125,65 @@ class GlobalState {
     return unlockedHeroes.contains(heroName);
   }
 
-  // Menyimpan Pahlawan Aktif secara Permanen
   void equipHero(String heroName, String assetPath) {
     selectedHeroName = heroName;
     selectedHeroAsset = assetPath;
     prefs.setString('selectedHeroName', heroName);
     prefs.setString('selectedHeroAsset', assetPath);
+  }
+
+  // =========================================================
+  // OTOMATISASI PROGRES MISI HARIAN
+  // =========================================================
+
+  // Dipanggil saat siswa selesai membaca modul di materi_screen.dart
+  void recordModuleCompleted() {
+    final challenge = challenges[0];
+    if ((challenge['status'] as int) == 0) {
+      challenge['current_progress'] = 1;
+      challenge['status'] = 1;
+      saveChallenges();
+    }
+  }
+
+  // Dipanggil saat siswa menuntaskan level di game_screen.dart
+  void recordLevelCompleted(int levelNumber, {required int remainingLives}) {
+    final challenge = challenges[1];
+    if (levelNumber == 3 &&
+        remainingLives > 0 &&
+        (challenge['status'] as int) == 0) {
+      challenge['current_progress'] = 1;
+      challenge['status'] = 1;
+      saveChallenges();
+    }
+  }
+
+  // Dipanggil setiap kali siswa menjawab kuis musuh di game_screen.dart
+  void recordQuizAnswer(bool isCorrect) {
+    final challenge = challenges[2];
+    final int maxTarget = challenge['max_progress'] as int;
+
+    if (isCorrect) {
+      quizStreak++;
+      prefs.setInt('quizStreak', quizStreak);
+
+      if ((challenge['status'] as int) == 0) {
+        final int progress = quizStreak > maxTarget ? maxTarget : quizStreak;
+        challenge['current_progress'] = progress;
+        if (progress >= maxTarget) {
+          challenge['status'] = 1;
+        }
+        saveChallenges();
+      }
+    } else {
+      quizStreak = 0;
+      prefs.setInt('quizStreak', 0);
+
+      if ((challenge['status'] as int) == 0) {
+        challenge['current_progress'] = 0;
+        saveChallenges();
+      }
+    }
   }
 
   void saveChallenges() {
