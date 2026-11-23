@@ -1,6 +1,10 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+// Alias tipe data agar tidak terpotong saat proses salin-tempel
+typedef ChallengeData = Map<String, dynamic>;
 
 class GlobalState {
   static final GlobalState instance = GlobalState._internal();
@@ -9,20 +13,29 @@ class GlobalState {
   late SharedPreferences prefs;
 
   // Nilai default koin sebelum data dimuat
-  int playerCoins = 1500; 
+  int playerCoins = 1500;
 
   // Daftar nama pahlawan yang sudah dibeli (STEVIE gratis)
   List<String> unlockedHeroes = ['STEVIE'];
 
-  // Daftar Tantangan Harian (Warna dan Ikon tetap statis)
-  final List<Map<String, dynamic>> challenges = [
+  // Karakter yang sedang aktif digunakan (Minggu Ke-10)
+  String selectedHeroName = 'STEVIE';
+  String selectedHeroAsset = 'assets/images/player/char_1.png';
+
+  // Path otomatis khusus Flame Engine (menghapus prefix 'assets/images/')
+  String get selectedHeroFlameAsset =>
+      selectedHeroAsset.replaceFirst('assets/images/', '');
+
+  // Daftar Tantangan Harian
+  final List<ChallengeData> challenges = [
     {
       'title': 'Kutu Buku Harian',
-      'desc': 'Baca dan selesaikan 1 modul materi pembelajaran apapun hari ini.',
+      'desc':
+          'Baca dan selesaikan 1 modul materi pembelajaran apapun hari ini.',
       'reward': 50,
       'current_progress': 1,
       'max_progress': 1,
-      'status': 1, 
+      'status': 1,
       'color': const Color(0xFFF59E0B),
       'icon': Icons.menu_book_rounded,
     },
@@ -63,14 +76,20 @@ class GlobalState {
   // =========================================================
   Future<void> init() async {
     prefs = await SharedPreferences.getInstance();
-    
+
     // 1. Muat Koin (Jika pengguna baru, beri 1500 koin)
     playerCoins = prefs.getInt('playerCoins') ?? 1500;
-    
+
     // 2. Muat Pahlawan yang Terbuka
     unlockedHeroes = prefs.getStringList('unlockedHeroes') ?? ['STEVIE'];
-    
-    // 3. Muat Progres Tantangan Harian (Hanya memuat angka progres & status)
+
+    // 3. Muat Pahlawan yang Sedang Dipakai
+    selectedHeroName = prefs.getString('selectedHeroName') ?? 'STEVIE';
+    selectedHeroAsset =
+        prefs.getString('selectedHeroAsset') ??
+        'assets/images/player/char_1.png';
+
+    // 4. Muat Progres Tantangan Harian
     String? challengesData = prefs.getString('challengesData');
     if (challengesData != null) {
       List<dynamic> decoded = jsonDecode(challengesData);
@@ -86,42 +105,49 @@ class GlobalState {
   // =========================================================
   // FUNGSI TRANSAKSI DAN PENYIMPANAN PERMANEN
   // =========================================================
-  
-  // Mengurangi Koin & Menyimpan
+
   bool spendCoins(int amount) {
     if (playerCoins >= amount) {
       playerCoins -= amount;
-      prefs.setInt('playerCoins', playerCoins); // SIMPAN PERMANEN
+      prefs.setInt('playerCoins', playerCoins);
       return true;
     }
     return false;
   }
 
-  // Menambah Koin & Menyimpan
   void addCoins(int amount) {
     playerCoins += amount;
-    prefs.setInt('playerCoins', playerCoins); // SIMPAN PERMANEN
+    prefs.setInt('playerCoins', playerCoins);
   }
 
-  // Membuka Kunci Pahlawan & Menyimpan
   void unlockHero(String heroName) {
     if (!unlockedHeroes.contains(heroName)) {
       unlockedHeroes.add(heroName);
-      prefs.setStringList('unlockedHeroes', unlockedHeroes); // SIMPAN PERMANEN
+      prefs.setStringList('unlockedHeroes', unlockedHeroes);
     }
   }
 
-  // Mengecek Status Pahlawan
   bool isHeroUnlocked(String heroName) {
     return unlockedHeroes.contains(heroName);
   }
 
-  // Menyimpan Progres Tantangan
+  // Menyimpan Pahlawan Aktif secara Permanen
+  void equipHero(String heroName, String assetPath) {
+    selectedHeroName = heroName;
+    selectedHeroAsset = assetPath;
+    prefs.setString('selectedHeroName', heroName);
+    prefs.setString('selectedHeroAsset', assetPath);
+  }
+
   void saveChallenges() {
-    List<Map<String, dynamic>> dataToSave = challenges.map((c) => {
-      'current_progress': c['current_progress'] as int,
-      'status': c['status'] as int,
-    }).toList();
-    prefs.setString('challengesData', jsonEncode(dataToSave)); // SIMPAN PERMANEN
+    final List<ChallengeData> dataToSave = challenges
+        .map(
+          (c) => {
+            'current_progress': c['current_progress'] as int,
+            'status': c['status'] as int,
+          },
+        )
+        .toList();
+    prefs.setString('challengesData', jsonEncode(dataToSave));
   }
 }
