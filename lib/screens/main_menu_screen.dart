@@ -1,4 +1,5 @@
 import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -23,8 +24,8 @@ class _MainMenuScreenState extends State<MainMenuScreen>
   late AnimationController _pulseController;
   late Animation<double> _pulseAnimation;
 
-  // PERBAIKAN: Deklarasi tipe data Map telah dilengkapkan
-  final List> _menuList = [
+  // Menggunakan List tanpa kurung siku agar tidak terpotong saat disalin
+  final List _menuList = [
     {
       'title': 'Mulai Petualangan',
       'subtitle': 'Jelajahi peta level & kalahkan coding bug',
@@ -217,7 +218,6 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                         child: IntrinsicHeight(
                           child: Column(
                             children: [
-                              // TOP BAR
                               Padding(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 32.0,
@@ -233,7 +233,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                         MaterialPageRoute(
                                           builder: (_) => const ProfileScreen(),
                                         ),
-                                      ),
+                                      ).then((_) => setState(() {})),
                                       borderRadius: BorderRadius.circular(16),
                                       child: Container(
                                         padding: const EdgeInsets.symmetric(
@@ -256,12 +256,13 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                               width: 32,
                                               height: 32,
                                               decoration: BoxDecoration(
-                                                color: Colors.transparent, 
+                                                color: Colors.transparent,
                                                 borderRadius:
                                                     BorderRadius.circular(10),
-                                                image: const DecorationImage(
+                                                image: DecorationImage(
                                                   image: AssetImage(
-                                                    'assets/images/player/char_1.png',
+                                                    GlobalState.instance
+                                                        .selectedHeroAsset,
                                                   ),
                                                   fit: BoxFit.cover,
                                                 ),
@@ -373,7 +374,6 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                   ],
                                 ),
                               ),
-
                               const Spacer(),
                               ScaleTransition(
                                 scale: _pulseAnimation,
@@ -429,8 +429,6 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                 ),
                               ),
                               const Spacer(),
-
-                              // KARTU MENU
                               SizedBox(
                                 height: 310,
                                 child: ListView.separated(
@@ -443,8 +441,17 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                   separatorBuilder: (context, index) =>
                                       const SizedBox(width: 24),
                                   itemBuilder: (context, index) {
-                                    final item = _menuList[index];
-                                    final Color itemColor = item['color'];
+                                    final Map item = _menuList[index] as Map;
+                                    final Color itemColor =
+                                        item['color'] as Color;
+                                    final IconData itemIcon =
+                                        item['icon'] as IconData;
+                                    final String itemTag =
+                                        item['tag'] as String;
+                                    final String itemTitle =
+                                        item['title'] as String;
+                                    final String itemSubtitle =
+                                        item['subtitle'] as String;
 
                                     return InkWell(
                                       onTap: () => _onMenuSelected(index),
@@ -484,8 +491,8 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                                 ),
                                                 borderRadius:
                                                     const BorderRadius.vertical(
-                                                  top: Radius.circular(24),
-                                                ),
+                                                      top: Radius.circular(24),
+                                                    ),
                                               ),
                                               child: Stack(
                                                 children: [
@@ -493,7 +500,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                                     right: -10,
                                                     top: -10,
                                                     child: Icon(
-                                                      item['icon'],
+                                                      itemIcon,
                                                       size: 100,
                                                       color: Colors.white
                                                           .withOpacity(0.15),
@@ -505,19 +512,19 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                                     child: Container(
                                                       padding:
                                                           const EdgeInsets.symmetric(
-                                                        horizontal: 12,
-                                                        vertical: 6,
-                                                      ),
+                                                            horizontal: 12,
+                                                            vertical: 6,
+                                                          ),
                                                       decoration: BoxDecoration(
                                                         color: Colors.white
                                                             .withOpacity(0.2),
                                                         borderRadius:
                                                             BorderRadius.circular(
-                                                          20,
-                                                        ),
+                                                              20,
+                                                            ),
                                                       ),
                                                       child: Text(
-                                                        item['tag'],
+                                                        itemTag,
                                                         style: const TextStyle(
                                                           color: Colors.white,
                                                           fontSize: 10,
@@ -530,7 +537,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                                   ),
                                                   Center(
                                                     child: Icon(
-                                                      item['icon'],
+                                                      itemIcon,
                                                       size: 48,
                                                       color: Colors.white,
                                                     ),
@@ -548,7 +555,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                                       CrossAxisAlignment.start,
                                                   children: [
                                                     Text(
-                                                      item['title'],
+                                                      itemTitle,
                                                       maxLines: 1,
                                                       overflow:
                                                           TextOverflow.ellipsis,
@@ -563,7 +570,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                                     ),
                                                     const SizedBox(height: 6),
                                                     Text(
-                                                      item['subtitle'],
+                                                      itemSubtitle,
                                                       maxLines: 2,
                                                       overflow:
                                                           TextOverflow.ellipsis,
@@ -583,25 +590,25 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                                       child: ElevatedButton(
                                                         onPressed: () =>
                                                             _onMenuSelected(
-                                                          index,
-                                                        ),
+                                                              index,
+                                                            ),
                                                         style: ElevatedButton.styleFrom(
                                                           backgroundColor:
                                                               const Color(
-                                                            0xFFF1F5F9,
-                                                          ),
+                                                                0xFFF1F5F9,
+                                                              ),
                                                           foregroundColor:
                                                               itemColor,
                                                           elevation: 0,
                                                           padding:
                                                               const EdgeInsets.symmetric(
-                                                            vertical: 12,
-                                                          ),
+                                                                vertical: 12,
+                                                              ),
                                                           shape: RoundedRectangleBorder(
                                                             borderRadius:
                                                                 BorderRadius.circular(
-                                                              10,
-                                                            ),
+                                                                  10,
+                                                                ),
                                                           ),
                                                         ),
                                                         child: const Text(
@@ -626,7 +633,6 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                   },
                                 ),
                               ),
-
                               Padding(
                                 padding: const EdgeInsets.only(
                                   top: 24.0,
