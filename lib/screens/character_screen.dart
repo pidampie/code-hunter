@@ -16,13 +16,15 @@ class _CharacterScreenState extends State<CharacterScreen> {
   int _selectedSkillIndex = 0;
   String _selectedRole = 'SEMUA';
 
-  final List<Map<String, dynamic>> _heroes = [
+  // Menggunakan List tanpa kurung siku ganda agar aman saat disalin
+  final List _heroes = [
     {
       'name': 'STEVIE',
       'title': 'The Syntax Pioneer',
       'role': 'FIGHTER',
       'quote': '"Satu baris kode bersih bernilai seribu perbaikan bug."',
-      'desc': 'Petualang pemula yang menguasai seni fundamental instruksi sekuensial. Selalu membawa palu kompilasi untuk merapikan blok kode yang berantakan.',
+      'desc':
+          'Petualang pemula yang menguasai seni fundamental instruksi sekuensial. Selalu membawa palu kompilasi untuk merapikan blok kode yang berantakan.',
       'durability': 0.75,
       'offense': 0.70,
       'skill_effects': 0.50,
@@ -38,7 +40,8 @@ class _CharacterScreenState extends State<CharacterScreen> {
       'title': 'The Code Breaker',
       'role': 'ASSASSIN',
       'quote': '"Tidak ada enkripsi yang tidak bisa ditembus."',
-      'desc': 'Bergerak dalam bayangan syntax, menyerang bug tepat di titik lemahnya secara efisien.',
+      'desc':
+          'Bergerak dalam bayangan syntax, menyerang bug tepat di titik lemahnya secara efisien.',
       'durability': 0.30,
       'offense': 0.95,
       'skill_effects': 0.60,
@@ -54,7 +57,8 @@ class _CharacterScreenState extends State<CharacterScreen> {
       'title': 'The Logic Weaver',
       'role': 'MAGE',
       'quote': '"Logika adalah sihir yang membentuk realitas digital."',
-      'desc': 'Penyihir algoritma yang mampu memanipulasi struktur data dan variabel dari jarak jauh.',
+      'desc':
+          'Penyihir algoritma yang mampu memanipulasi struktur data dan variabel dari jarak jauh.',
       'durability': 0.40,
       'offense': 0.85,
       'skill_effects': 0.90,
@@ -70,7 +74,8 @@ class _CharacterScreenState extends State<CharacterScreen> {
       'title': 'The Array Sniper',
       'role': 'MARKSMAN',
       'quote': '"Akurasi indeks adalah kunci dari setiap eksekusi."',
-      'desc': 'Penembak jitu yang memanfaatkan array untuk menargetkan banyak bug sekaligus.',
+      'desc':
+          'Penembak jitu yang memanfaatkan array untuk menargetkan banyak bug sekaligus.',
       'durability': 0.40,
       'offense': 0.85,
       'skill_effects': 0.60,
@@ -86,7 +91,8 @@ class _CharacterScreenState extends State<CharacterScreen> {
       'title': 'The Crimson Blade',
       'role': 'FIGHTER',
       'quote': '"Eksekusi cepat, tanpa memory leak."',
-      'desc': 'Petarung tangkas yang mengeksekusi perulangan (loop) dengan sangat cepat.',
+      'desc':
+          'Petarung tangkas yang mengeksekusi perulangan (loop) dengan sangat cepat.',
       'durability': 0.80,
       'offense': 0.85,
       'skill_effects': 0.40,
@@ -102,7 +108,8 @@ class _CharacterScreenState extends State<CharacterScreen> {
       'title': 'The Debug Healer',
       'role': 'SUPPORT',
       'quote': '"Setiap error mematikan pasti ada solusinya."',
-      'desc': 'Spesialis pemulihan yang mampu memperbaiki memory leak dan menyembuhkan tim.',
+      'desc':
+          'Spesialis pemulihan yang mampu memperbaiki memory leak dan menyembuhkan tim.',
       'durability': 0.60,
       'offense': 0.30,
       'skill_effects': 0.95,
@@ -118,7 +125,8 @@ class _CharacterScreenState extends State<CharacterScreen> {
       'title': 'The Kernel Sage',
       'role': 'SUPPORT',
       'quote': '"Pondasi yang kuat menghasilkan sistem yang kebal."',
-      'desc': 'Penasihat bijak yang memperkuat pertahanan sistem operasi dari serangan fatal.',
+      'desc':
+          'Penasihat bijak yang memperkuat pertahanan sistem operasi dari serangan fatal.',
       'durability': 0.80,
       'offense': 0.40,
       'skill_effects': 0.85,
@@ -134,7 +142,8 @@ class _CharacterScreenState extends State<CharacterScreen> {
       'title': 'The Data Titan',
       'role': 'TANK',
       'quote': '"Data yang masif membutuhkan pertahanan mutlak."',
-      'desc': 'Raksasa penyimpan database yang mampu menahan serangan infinite loop tanpa crash.',
+      'desc':
+          'Raksasa penyimpan database yang mampu menahan serangan infinite loop tanpa crash.',
       'durability': 0.95,
       'offense': 0.40,
       'skill_effects': 0.40,
@@ -160,27 +169,39 @@ class _CharacterScreenState extends State<CharacterScreen> {
   @override
   void initState() {
     super.initState();
-    for (var hero in _heroes) {
-      if (GlobalState.instance.isHeroUnlocked(hero['name'])) {
+    final String activeHero = GlobalState.instance.selectedHeroName;
+
+    for (int i = 0; i < _heroes.length; i++) {
+      final Map hero = _heroes[i] as Map;
+      final String heroName = hero['name'] as String;
+
+      if (GlobalState.instance.isHeroUnlocked(heroName)) {
         hero['is_locked'] = false;
+      }
+
+      // Sinkronkan hero aktif dari penyimpanan permanen GlobalState
+      final bool isActive = heroName == activeHero;
+      hero['is_equipped'] = isActive;
+      if (isActive) {
+        _selectedHeroIndex = i;
       }
     }
   }
 
-  // FUNGSI BUY HERO YANG TELAH DIPERBAIKI (ERROR FIX)
-  void _buyHero(Map<String, dynamic> hero) {
-    int price = hero['price'];
+  void _buyHero(Map hero) {
+    final int price = hero['price'] as int;
+    final String heroName = hero['name'] as String;
 
     if (GlobalState.instance.spendCoins(price)) {
       setState(() {
         hero['is_locked'] = false;
       });
 
-      GlobalState.instance.unlockHero(hero['name']);
+      GlobalState.instance.unlockHero(heroName);
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text("Berhasil membuka ${hero['name']}!"),
+          content: Text("Berhasil membuka $heroName!"),
           backgroundColor: Colors.green,
           duration: const Duration(seconds: 2),
         ),
@@ -196,18 +217,25 @@ class _CharacterScreenState extends State<CharacterScreen> {
     }
   }
 
-  void _equipHero(Map<String, dynamic> selectedHero) {
+  void _equipHero(Map selectedHero) {
+    final String heroName = selectedHero['name'] as String;
+    final String heroImage = selectedHero['image'] as String;
+
     setState(() {
-      for (var h in _heroes) {
+      for (final item in _heroes) {
+        final Map h = item as Map;
         h['is_equipped'] = false;
       }
       selectedHero['is_equipped'] = true;
     });
 
+    // Simpan permanen hero aktif ke GlobalState
+    GlobalState.instance.equipHero(heroName, heroImage);
+
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          "${selectedHero['name']} kini digunakan sebagai pahlawan utama!",
+          "$heroName kini digunakan sebagai pahlawan utama!",
         ),
         backgroundColor: const Color(0xFF3B82F6),
         duration: const Duration(seconds: 2),
@@ -217,7 +245,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final hero = _heroes[_selectedHeroIndex];
+    final Map hero = _heroes[_selectedHeroIndex] as Map;
 
     return Scaffold(
       body: Stack(
@@ -374,7 +402,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
                       separatorBuilder: (context, index) =>
                           const SizedBox(width: 16),
                       itemBuilder: (context, index) {
-                        final h = _heroes[index];
+                        final Map h = _heroes[index] as Map;
                         final isSelected = _selectedHeroIndex == index;
                         if (_selectedRole != 'SEMUA' &&
                             h['role'] != _selectedRole) {
@@ -393,7 +421,14 @@ class _CharacterScreenState extends State<CharacterScreen> {
     );
   }
 
-  Widget _buildStatsPanel(Map<String, dynamic> hero) {
+  Widget _buildStatsPanel(Map hero) {
+    final Color heroColor = hero['color'] as Color;
+    final String heroRole = hero['role'] as String;
+    final String heroName = hero['name'] as String;
+    final String heroTitle = hero['title'] as String;
+    final String heroQuote = hero['quote'] as String;
+    final String heroDesc = hero['desc'] as String;
+
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
@@ -415,23 +450,23 @@ class _CharacterScreenState extends State<CharacterScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
-                color: hero['color'].withOpacity(0.15),
+                color: heroColor.withOpacity(0.15),
                 borderRadius: BorderRadius.circular(6),
-                border: Border.all(color: hero['color'].withOpacity(0.3)),
+                border: Border.all(color: heroColor.withOpacity(0.3)),
               ),
               child: Text(
-                hero['role'],
+                heroRole,
                 style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w900,
-                  color: hero['color'],
+                  color: heroColor,
                   letterSpacing: 1,
                 ),
               ),
             ),
             const SizedBox(height: 12),
             Text(
-              hero['name'],
+              heroName,
               style: const TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.w900,
@@ -440,7 +475,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
               ),
             ),
             Text(
-              hero['title'],
+              heroTitle,
               style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
@@ -458,7 +493,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
-                hero['quote'],
+                heroQuote,
                 style: const TextStyle(
                   fontSize: 11,
                   fontStyle: FontStyle.italic,
@@ -479,27 +514,27 @@ class _CharacterScreenState extends State<CharacterScreen> {
             const SizedBox(height: 16),
             _buildProgressBar(
               'Durability',
-              hero['durability'],
+              hero['durability'] as double,
               const Color(0xFF10B981),
             ),
             _buildProgressBar(
               'Offense',
-              hero['offense'],
+              hero['offense'] as double,
               const Color(0xFFEF4444),
             ),
             _buildProgressBar(
               'Skill Effects',
-              hero['skill_effects'],
+              hero['skill_effects'] as double,
               const Color(0xFF3B82F6),
             ),
             _buildProgressBar(
               'Difficulty',
-              hero['difficulty'],
+              hero['difficulty'] as double,
               const Color(0xFFF59E0B),
             ),
             const SizedBox(height: 16),
             Text(
-              hero['desc'],
+              heroDesc,
               style: const TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w500,
@@ -555,8 +590,13 @@ class _CharacterScreenState extends State<CharacterScreen> {
     );
   }
 
-  Widget _buildCenterPanel(Map<String, dynamic> hero) {
-    final bool canAfford = GlobalState.instance.playerCoins >= hero['price'];
+  Widget _buildCenterPanel(Map hero) {
+    final Color heroColor = hero['color'] as Color;
+    final bool isLocked = hero['is_locked'] as bool;
+    final bool isEquipped = hero['is_equipped'] as bool;
+    final int price = hero['price'] as int;
+    final String heroImage = hero['image'] as String;
+    final bool canAfford = GlobalState.instance.playerCoins >= price;
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -572,14 +612,14 @@ class _CharacterScreenState extends State<CharacterScreen> {
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: hero['color'].withOpacity(0.3),
+                        color: heroColor.withOpacity(0.3),
                         blurRadius: 50,
                         spreadRadius: 10,
                       ),
                     ],
                   ),
                   child: ColorFiltered(
-                    colorFilter: hero['is_locked']
+                    colorFilter: isLocked
                         ? const ColorFilter.mode(
                             Colors.black87,
                             BlendMode.srcATop,
@@ -589,7 +629,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
                             BlendMode.multiply,
                           ),
                     child: Image.asset(
-                      hero['image'],
+                      heroImage,
                       height: 220,
                       fit: BoxFit.contain,
                       errorBuilder: (context, error, stackTrace) => const Icon(
@@ -609,39 +649,35 @@ class _CharacterScreenState extends State<CharacterScreen> {
           height: 48,
           child: ElevatedButton.icon(
             onPressed: () {
-              if (hero['is_locked']) {
+              if (isLocked) {
                 _buyHero(hero);
-              } else if (!hero['is_equipped']) {
+              } else if (!isEquipped) {
                 _equipHero(hero);
               }
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: hero['is_locked']
+              backgroundColor: isLocked
                   ? (canAfford
                         ? const Color(0xFFF59E0B)
                         : const Color(0xFF94A3B8))
-                  : (hero['is_equipped']
-                        ? const Color(0xFF10B981)
-                        : Colors.white),
-              foregroundColor: hero['is_locked']
+                  : (isEquipped ? const Color(0xFF10B981) : Colors.white),
+              foregroundColor: isLocked
                   ? Colors.white
-                  : (hero['is_equipped']
-                        ? Colors.white
-                        : const Color(0xFF1E293B)),
+                  : (isEquipped ? Colors.white : const Color(0xFF1E293B)),
               elevation: 4,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(24),
               ),
             ),
-            icon: hero['is_locked']
+            icon: isLocked
                 ? const Icon(Icons.monetization_on, size: 18)
-                : (hero['is_equipped']
+                : (isEquipped
                       ? const Icon(Icons.check, size: 18)
                       : const Icon(Icons.play_arrow_rounded, size: 18)),
             label: Text(
-              hero['is_locked']
-                  ? 'BELI - ${hero['price']} KOIN'
-                  : (hero['is_equipped'] ? 'SEDANG DIGUNAKAN' : 'GUNAKAN HERO'),
+              isLocked
+                  ? 'BELI - $price KOIN'
+                  : (isEquipped ? 'SEDANG DIGUNAKAN' : 'GUNAKAN HERO'),
               style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w900,
@@ -654,8 +690,9 @@ class _CharacterScreenState extends State<CharacterScreen> {
     );
   }
 
-  Widget _buildSkillsPanel(Map<String, dynamic> hero) {
-    final bool isLocked = hero['is_locked'];
+  Widget _buildSkillsPanel(Map hero) {
+    final bool isLocked = hero['is_locked'] as bool;
+    final Color heroColor = hero['color'] as Color;
 
     return Container(
       padding: const EdgeInsets.all(24),
@@ -690,11 +727,11 @@ class _CharacterScreenState extends State<CharacterScreen> {
                 0,
                 Icons.auto_awesome_rounded,
                 'PASIF',
-                hero['color'],
+                heroColor,
               ),
-              _buildSkillTab(1, Icons.gavel_rounded, 'S1', hero['color']),
-              _buildSkillTab(2, Icons.shield_rounded, 'S2', hero['color']),
-              _buildSkillTab(3, Icons.bolt_rounded, 'S3', hero['color']),
+              _buildSkillTab(1, Icons.gavel_rounded, 'S1', heroColor),
+              _buildSkillTab(2, Icons.shield_rounded, 'S2', heroColor),
+              _buildSkillTab(3, Icons.bolt_rounded, 'S3', heroColor),
             ],
           ),
           const SizedBox(height: 32),
@@ -703,7 +740,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
             decoration: BoxDecoration(
               color: isLocked
                   ? const Color(0xFFF1F5F9)
-                  : hero['color'].withOpacity(0.15),
+                  : heroColor.withOpacity(0.15),
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(
@@ -711,7 +748,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
               style: TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.w900,
-                color: isLocked ? const Color(0xFF94A3B8) : hero['color'],
+                color: isLocked ? const Color(0xFF94A3B8) : heroColor,
                 letterSpacing: 1,
               ),
             ),
@@ -722,7 +759,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
                 ? 'Kemampuan Rahasia'
                 : (_selectedSkillIndex == 0
                       ? 'Clean Code'
-                      : 'Skill Name ${_selectedSkillIndex}'),
+                      : 'Skill Name $_selectedSkillIndex'),
             style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w900,
@@ -791,10 +828,16 @@ class _CharacterScreenState extends State<CharacterScreen> {
   }
 
   Widget _buildHeroAvatar(
-    Map<String, dynamic> hero,
+    Map hero,
     bool isSelected,
     int index,
   ) {
+    final Color heroColor = hero['color'] as Color;
+    final bool isLocked = hero['is_locked'] as bool;
+    final bool isEquipped = hero['is_equipped'] as bool;
+    final String heroImage = hero['image'] as String;
+    final String heroName = hero['name'] as String;
+
     return InkWell(
       onTap: () => setState(() {
         _selectedHeroIndex = index;
@@ -807,12 +850,12 @@ class _CharacterScreenState extends State<CharacterScreen> {
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? hero['color'] : Colors.transparent,
+            color: isSelected ? heroColor : Colors.transparent,
             width: 3,
           ),
           boxShadow: [
             if (isSelected)
-              BoxShadow(color: hero['color'].withOpacity(0.4), blurRadius: 8),
+              BoxShadow(color: heroColor.withOpacity(0.4), blurRadius: 8),
           ],
         ),
         child: Stack(
@@ -822,7 +865,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   ColorFiltered(
-                    colorFilter: hero['is_locked']
+                    colorFilter: isLocked
                         ? const ColorFilter.mode(
                             Colors.black38,
                             BlendMode.srcATop,
@@ -832,7 +875,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
                             BlendMode.multiply,
                           ),
                     child: Image.asset(
-                      hero['image'],
+                      heroImage,
                       height: 40,
                       fit: BoxFit.contain,
                       errorBuilder: (context, error, stackTrace) =>
@@ -841,11 +884,11 @@ class _CharacterScreenState extends State<CharacterScreen> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    hero['name'],
+                    heroName,
                     style: TextStyle(
                       fontSize: 9,
                       fontWeight: FontWeight.w900,
-                      color: hero['is_locked']
+                      color: isLocked
                           ? const Color(0xFF94A3B8)
                           : const Color(0xFF1E293B),
                     ),
@@ -853,7 +896,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
                 ],
               ),
             ),
-            if (hero['is_locked'])
+            if (isLocked)
               Positioned(
                 top: 6,
                 right: 6,
@@ -863,7 +906,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
                   size: 12,
                 ),
               ),
-            if (hero['is_equipped'])
+            if (isEquipped)
               Positioned(
                 top: 6,
                 left: 6,
