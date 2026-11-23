@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../utils/audio_manager.dart';
+import '../utils/global_state.dart';
 import 'code_hunter_game.dart';
 import 'game_elements.dart';
 
@@ -36,7 +37,10 @@ class PlayerComponent extends PositionComponent
     super.onLoad();
     add(RectangleHitbox(size: Vector2(10, 28), position: Vector2(7, 4)));
     try {
-      final sprite = await game.loadSprite('player/char_1.png');
+      // Memuat sprite karakter aktif secara dinamis dari GlobalState
+      final sprite = await game.loadSprite(
+        GlobalState.instance.selectedHeroFlameAsset,
+      );
       spriteComponent = SpriteComponent(sprite: sprite, size: size);
       add(spriteComponent!);
     } catch (_) {
@@ -192,14 +196,17 @@ class PlayerComponent extends PositionComponent
       takeDamage();
     }
 
+    // SINKRONISASI KOIN & BERLIAN GAMEPLAY KE GLOBALSTATE (TAHAP 3)
     if (other is CoinItem) {
       AudioManager.instance.playCoin();
       game.addScore(10);
+      GlobalState.instance.addCoins(10);
       other.removeFromParent();
     }
     if (other is GemItem) {
       AudioManager.instance.playCoin();
       game.addScore(50);
+      GlobalState.instance.addCoins(50);
       other.removeFromParent();
     }
     if (other is HeartItem) {
