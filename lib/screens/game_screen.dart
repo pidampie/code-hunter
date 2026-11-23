@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../game/code_hunter_game.dart';
 import '../game/game_elements.dart';
 import '../utils/audio_manager.dart';
+import '../utils/global_state.dart';
 
 import 'level_screen.dart';
 
@@ -638,6 +639,142 @@ class _GameScreenState extends State<GameScreen> {
     } catch (_) {}
   }
 
+  // =========================================================
+  // DIALOG PAUSE MENU (MINGGU KE-10 TAHAP 2)
+  // =========================================================
+  void _showPauseDialog() {
+    _stopMove();
+    _game.pauseEngine();
+
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF1E2430),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: Color(0xFF38BDF8), width: 2.5),
+        ),
+        title: Column(
+          children: [
+            const Icon(
+              Icons.pause_circle_filled_rounded,
+              color: Color(0xFF38BDF8),
+              size: 42,
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'PERMAINAN DIJEDA',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.w900,
+                fontSize: 18,
+                letterSpacing: 1.2,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Level ${widget.levelIndex + 1}',
+              style: const TextStyle(
+                color: Colors.white60,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                icon: const Icon(Icons.play_arrow_rounded, color: Colors.white),
+                label: const Text(
+                  'LANJUTKAN',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 0.8,
+                  ),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF10B981),
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                onPressed: () {
+                  Navigator.pop(ctx);
+                  _game.resumeEngine();
+                },
+              ),
+            ),
+            const SizedBox(height: 10),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                icon: const Icon(Icons.replay_rounded, color: Colors.black87),
+                label: const Text(
+                  'ULANGI LEVEL',
+                  style: TextStyle(
+                    color: Colors.black87,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 0.8,
+                  ),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFFFFB800),
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                onPressed: () {
+                  Navigator.pop(ctx);
+                  setState(() {
+                    _initGame();
+                  });
+                },
+              ),
+            ),
+            const SizedBox(height: 10),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                icon: const Icon(
+                  Icons.exit_to_app_rounded,
+                  color: Colors.redAccent,
+                ),
+                label: const Text(
+                  'KELUAR KE PETA LEVEL',
+                  style: TextStyle(
+                    color: Colors.redAccent,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 12,
+                  ),
+                ),
+                style: OutlinedButton.styleFrom(
+                  side: const BorderSide(color: Colors.redAccent, width: 1.5),
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                onPressed: () {
+                  Navigator.pop(ctx);
+                  Navigator.pop(context);
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   void _showQuizDialog(EnemyComponent enemy) {
     final List levelQuestions = _allQuestions[widget.levelIndex] as List;
     final Map q =
@@ -856,6 +993,9 @@ class _GameScreenState extends State<GameScreen> {
   void _showWinDialog() {
     AudioManager.instance.playLevelWin();
 
+    // SINKRONISASI BONUS KOIN KEMENANGAN LEVEL KE GLOBALSTATE (TAHAP 3)
+    GlobalState.instance.addCoins(100);
+
     if (widget.levelIndex + 1 == globalUnlockedLevel &&
         globalUnlockedLevel < 20) {
       globalUnlockedLevel++;
@@ -876,7 +1016,7 @@ class _GameScreenState extends State<GameScreen> {
           ),
         ),
         content: Text(
-          'Luar biasa! Kamu berhasil menaklukkan Level ${widget.levelIndex + 1}.\nLevel selanjutnya sekarang terbuka!',
+          'Luar biasa! Kamu berhasil menaklukkan Level ${widget.levelIndex + 1}.\nKamu mendapatkan bonus +100 Koin Emas dan level selanjutnya sekarang terbuka!',
           style: const TextStyle(
             color: Color(0xFF92400E),
             fontWeight: FontWeight.bold,
@@ -916,10 +1056,43 @@ class _GameScreenState extends State<GameScreen> {
           // 1. LAYAR UTAMA FLAME ENGINE
           GameWidget(game: _game),
 
-          // 2. LAPISAN VIRTUAL ON-SCREEN GAMEPAD
+          // 2. LAPISAN PAUSE BUTTON & VIRTUAL ON-SCREEN GAMEPAD
           SafeArea(
             child: Stack(
               children: [
+                // --- POJOK KANAN ATAS: TOMBOL PAUSE ---
+                Positioned(
+                  top: 52,
+                  right: 20,
+                  child: Listener(
+                    behavior: HitTestBehavior.opaque,
+                    onPointerDown: (_) => _showPauseDialog(),
+                    child: Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF0F172A).withOpacity(0.65),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: Colors.white.withOpacity(0.4),
+                          width: 1.5,
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.25),
+                            blurRadius: 8,
+                            offset: const Offset(0, 3),
+                          ),
+                        ],
+                      ),
+                      child: const Icon(
+                        Icons.pause_rounded,
+                        color: Colors.white,
+                        size: 24,
+                      ),
+                    ),
+                  ),
+                ),
+
                 // --- KIRI BAWAH: TOMBOL ARAH (KIRI & KANAN) ---
                 Positioned(
                   left: 28,
