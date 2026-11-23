@@ -24,7 +24,6 @@ class _MainMenuScreenState extends State<MainMenuScreen>
   late AnimationController _pulseController;
   late Animation<double> _pulseAnimation;
 
-  // Menggunakan List tanpa kurung siku agar tidak terpotong saat disalin
   final List _menuList = [
     {
       'title': 'Mulai Petualangan',
@@ -127,6 +126,266 @@ class _MainMenuScreenState extends State<MainMenuScreen>
     }
   }
 
+  // =========================================================
+  // MODAL PANDUAN BERMAIN (HOW TO PLAY)
+  // =========================================================
+  void _showHowToPlayDialog() {
+    showDialog(
+      context: context,
+      builder: (ctx) => Dialog(
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 540),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(22),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Header Modal
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFEFF6FF),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Icon(
+                        Icons.menu_book_rounded,
+                        color: Color(0xFF2563EB),
+                        size: 22,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    const Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'PANDUAN BERMAIN',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                              color: Color(0xFF1E293B),
+                              letterSpacing: 0.6,
+                            ),
+                          ),
+                          SizedBox(height: 2),
+                          Text(
+                            'Kontrol Virtual Gamepad & Alur Pembelajaran',
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF64748B),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => Navigator.pop(ctx),
+                      icon: const Icon(
+                        Icons.close_rounded,
+                        color: Color(0xFF64748B),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                const Text(
+                  '1. KONTROL LAYAR SENTUH (VIRTUAL GAMEPAD)',
+                  style: TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xFF2563EB),
+                    letterSpacing: 0.8,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _buildGuideTile(
+                        icon: Icons.swap_horiz_rounded,
+                        color: const Color(0xFF3B82F6),
+                        title: 'Kiri & Kanan',
+                        desc: 'Tahan tombol arah kiri bawah untuk menggerakkan karakter.',
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _buildGuideTile(
+                        icon: Icons.keyboard_double_arrow_up_rounded,
+                        color: const Color(0xFF10B981),
+                        title: 'Tombol Lompat',
+                        desc: 'Ketuk tombol hijau untuk melompati rintangan dan jurang.',
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _buildGuideTile(
+                        icon: Icons.flash_on_rounded,
+                        color: const Color(0xFFF59E0B),
+                        title: 'Tombol Aksi (Fireball)',
+                        desc: 'Tembakkan proyektil ke musuh untuk memicu soal evaluasi kuis.',
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _buildGuideTile(
+                        icon: Icons.pause_circle_outline_rounded,
+                        color: const Color(0xFF8B5CF6),
+                        title: 'Tombol Jeda (Pause)',
+                        desc: 'Gunakan tombol pojok kanan atas untuk menjeda atau mengulang level.',
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                const Text(
+                  '2. ALUR PEMBELAJARAN & PENILAIAN',
+                  style: TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xFF2563EB),
+                    letterSpacing: 0.8,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF8FAFC),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                  ),
+                  child: const Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '• Pelajari 8 modul materi algoritma terlebih dahulu sebelum memasuki arena.',
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w500,
+                          color: Color(0xFF334155),
+                          height: 1.45,
+                        ),
+                      ),
+                      SizedBox(height: 4),
+                      Text(
+                        '• Kalahkan seluruh musuh di setiap level dengan menjawab kuis keluaran kode secara tepat dan pelajari pembahasannya.',
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w500,
+                          color: Color(0xFF334155),
+                          height: 1.45,
+                        ),
+                      ),
+                      SizedBox(height: 4),
+                      Text(
+                        '• Kumpulkan koin dari arena, penyelesaian level, dan misi harian untuk membuka karakter baru pada Hero Roster.',
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w500,
+                          color: Color(0xFF334155),
+                          height: 1.45,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF2563EB),
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    onPressed: () => Navigator.pop(ctx),
+                    child: const Text(
+                      'MENGERTI',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 0.8,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGuideTile({
+    required IconData icon,
+    required Color color,
+    required String title,
+    required String desc,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF8FAFC),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(icon, color: color, size: 16),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xFF1E293B),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            desc,
+            style: const TextStyle(
+              fontSize: 10.5,
+              fontWeight: FontWeight.w500,
+              color: Color(0xFF475569),
+              height: 1.4,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _showExitConfirmationDialog() {
     showDialog(
       context: context,
@@ -202,7 +461,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                 child: BackdropFilter(
                   filter: ImageFilter.blur(sigmaX: 3.0, sigmaY: 3.0),
                   child: Container(
-                    color: const Color(0xFF0F172A).withOpacity(0.45),
+                    color: const Color(0xFF0F172A).withValues(alpha: 0.45),
                   ),
                 ),
               ),
@@ -241,7 +500,9 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                           vertical: 8,
                                         ),
                                         decoration: BoxDecoration(
-                                          color: Colors.black.withOpacity(0.3),
+                                          color: Colors.black.withValues(
+                                            alpha: 0.3,
+                                          ),
                                           borderRadius: BorderRadius.circular(
                                             16,
                                           ),
@@ -261,7 +522,8 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                                     BorderRadius.circular(10),
                                                 image: DecorationImage(
                                                   image: AssetImage(
-                                                    GlobalState.instance
+                                                    GlobalState
+                                                        .instance
                                                         .selectedHeroAsset,
                                                   ),
                                                   fit: BoxFit.cover,
@@ -300,21 +562,66 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                     ),
                                     Row(
                                       children: [
+                                        // Tombol Panduan Bermain (How to Play)
+                                        InkWell(
+                                          onTap: _showHowToPlayDialog,
+                                          borderRadius: BorderRadius.circular(
+                                            16,
+                                          ),
+                                          child: Container(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 14,
+                                              vertical: 8,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: Colors.black.withValues(
+                                                alpha: 0.3,
+                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(16),
+                                              border: Border.all(
+                                                color: const Color(0xFF38BDF8)
+                                                    .withValues(alpha: 0.5),
+                                                width: 1,
+                                              ),
+                                            ),
+                                            child: const Row(
+                                              children: [
+                                                Icon(
+                                                  Icons.help_outline_rounded,
+                                                  color: Color(0xFF38BDF8),
+                                                  size: 16,
+                                                ),
+                                                SizedBox(width: 6),
+                                                Text(
+                                                  'PANDUAN',
+                                                  style: TextStyle(
+                                                    color: Colors.white,
+                                                    fontSize: 11,
+                                                    fontWeight: FontWeight.w800,
+                                                    letterSpacing: 0.5,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                        const SizedBox(width: 10),
                                         Container(
                                           padding: const EdgeInsets.symmetric(
                                             horizontal: 16,
                                             vertical: 8,
                                           ),
                                           decoration: BoxDecoration(
-                                            color: Colors.black.withOpacity(
-                                              0.3,
+                                            color: Colors.black.withValues(
+                                              alpha: 0.3,
                                             ),
                                             borderRadius: BorderRadius.circular(
                                               16,
                                             ),
                                             border: Border.all(
                                               color: const Color(0xFFFDE68A)
-                                                  .withOpacity(0.5),
+                                                  .withValues(alpha: 0.5),
                                               width: 1,
                                             ),
                                           ),
@@ -337,7 +644,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                             ],
                                           ),
                                         ),
-                                        const SizedBox(width: 12),
+                                        const SizedBox(width: 10),
                                         InkWell(
                                           onTap: () => Navigator.push(
                                             context,
@@ -352,8 +659,8 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                           child: Container(
                                             padding: const EdgeInsets.all(10),
                                             decoration: BoxDecoration(
-                                              color: Colors.black.withOpacity(
-                                                0.3,
+                                              color: Colors.black.withValues(
+                                                alpha: 0.3,
                                               ),
                                               borderRadius:
                                                   BorderRadius.circular(16),
@@ -408,7 +715,9 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                         vertical: 8,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: Colors.black.withOpacity(0.4),
+                                        color: Colors.black.withValues(
+                                          alpha: 0.4,
+                                        ),
                                         borderRadius: BorderRadius.circular(20),
                                         border: Border.all(
                                           color: Colors.white24,
@@ -421,7 +730,9 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                           fontSize: 11,
                                           fontWeight: FontWeight.w800,
                                           letterSpacing: 2,
-                                          color: Colors.white.withOpacity(0.95),
+                                          color: Colors.white.withValues(
+                                            alpha: 0.95,
+                                          ),
                                         ),
                                       ),
                                     ),
@@ -465,8 +776,8 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                           ),
                                           boxShadow: [
                                             BoxShadow(
-                                              color: Colors.black.withOpacity(
-                                                0.25,
+                                              color: Colors.black.withValues(
+                                                alpha: 0.25,
                                               ),
                                               blurRadius: 20,
                                               offset: const Offset(0, 10),
@@ -486,7 +797,9 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                                   end: Alignment.bottomRight,
                                                   colors: [
                                                     itemColor,
-                                                    itemColor.withOpacity(0.7),
+                                                    itemColor.withValues(
+                                                      alpha: 0.7,
+                                                    ),
                                                   ],
                                                 ),
                                                 borderRadius:
@@ -503,7 +816,9 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                                       itemIcon,
                                                       size: 100,
                                                       color: Colors.white
-                                                          .withOpacity(0.15),
+                                                          .withValues(
+                                                            alpha: 0.15,
+                                                          ),
                                                     ),
                                                   ),
                                                   Positioned(
@@ -517,7 +832,9 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                                           ),
                                                       decoration: BoxDecoration(
                                                         color: Colors.white
-                                                            .withOpacity(0.2),
+                                                            .withValues(
+                                                              alpha: 0.2,
+                                                            ),
                                                         borderRadius:
                                                             BorderRadius.circular(
                                                               20,
@@ -644,7 +961,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                                     fontSize: 10,
                                     letterSpacing: 1.5,
                                     fontWeight: FontWeight.w700,
-                                    color: Colors.white.withOpacity(0.7),
+                                    color: Colors.white.withValues(alpha: 0.7),
                                     shadows: const [
                                       Shadow(
                                         color: Colors.black54,
