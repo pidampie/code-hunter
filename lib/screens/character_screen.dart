@@ -16,15 +16,13 @@ class _CharacterScreenState extends State<CharacterScreen> {
   int _selectedSkillIndex = 0;
   String _selectedRole = 'SEMUA';
 
-  // Menggunakan List tanpa kurung siku ganda agar aman saat disalin
   final List _heroes = [
     {
       'name': 'STEVIE',
-      'title': 'The Syntax Pioneer',
+      'title': 'Spesialis Struktur Sekuensial',
       'role': 'FIGHTER',
-      'quote': '"Satu baris kode bersih bernilai seribu perbaikan bug."',
-      'desc':
-          'Petualang pemula yang menguasai seni fundamental instruksi sekuensial. Selalu membawa palu kompilasi untuk merapikan blok kode yang berantakan.',
+      'quote': '"Keteraturan urutan instruksi menentukan ketepatan keluaran program."',
+      'desc': 'Karakter dasar yang berfokus pada pemahaman deklarasi variabel, tipe data primitif, serta eksekusi instruksi secara berurutan.',
       'durability': 0.75,
       'offense': 0.70,
       'skill_effects': 0.50,
@@ -34,14 +32,35 @@ class _CharacterScreenState extends State<CharacterScreen> {
       'is_equipped': true,
       'color': const Color(0xFF10B981),
       'image': 'assets/images/player/char_1.png',
+      'skills': [
+        {
+          'name': 'Deklarasi Presisi',
+          'concept': 'Variabel & Tipe Data Primitif',
+          'desc': 'Membedakan penggunaan let, const, dan var secara tepat guna mencegah galat inisialisasi nilai pada memori.',
+        },
+        {
+          'name': 'Alur Sekuensial',
+          'concept': 'Eksekusi Baris Berurutan',
+          'desc': 'Menjalankan rangkaian instruksi dari atas ke bawah secara terstruktur untuk menghasilkan keluaran yang terprediksi.',
+        },
+        {
+          'name': 'Proteksi Konstanta',
+          'concept': 'Immutabilitas Nilai (const)',
+          'desc': 'Menjaga nilai tetap agar tidak tertimpa secara tidak sengaja selama siklus eksekusi program berlangsung.',
+        },
+        {
+          'name': 'Verifikasi Tipe',
+          'concept': 'Pemeriksaan Operator typeof',
+          'desc': 'Mengidentifikasi tipe data string, number, boolean, dan undefined sebelum nilai diproses lebih lanjut.',
+        },
+      ],
     },
     {
       'name': 'CIPHER',
-      'title': 'The Code Breaker',
+      'title': 'Analis Operator & Logika',
       'role': 'ASSASSIN',
-      'quote': '"Tidak ada enkripsi yang tidak bisa ditembus."',
-      'desc':
-          'Bergerak dalam bayangan syntax, menyerang bug tepat di titik lemahnya secara efisien.',
+      'quote': '"Evaluasi operator yang tepat menghindari bias dalam pengambilan keputusan."',
+      'desc': 'Karakter bertipe presisi tinggi yang menekankan ketelitian operasi aritmetika, perbandingan nilai, dan gerbang logika boolean.',
       'durability': 0.30,
       'offense': 0.95,
       'skill_effects': 0.60,
@@ -51,14 +70,35 @@ class _CharacterScreenState extends State<CharacterScreen> {
       'is_equipped': false,
       'color': const Color(0xFFEF4444),
       'image': 'assets/images/player/char_2.png',
+      'skills': [
+        {
+          'name': 'Evaluasi Ketat',
+          'concept': 'Perbandingan Identik (===)',
+          'desc': 'Membandingkan kesamaan nilai sekaligus tipe data untuk menghindari kesalahan konversi tipe otomatis.',
+        },
+        {
+          'name': 'Aritmetika Modulus',
+          'concept': 'Operator Sisa Bagi (%)',
+          'desc': 'Menghitung sisa pembagian bilangan bulat secara cepat untuk penentuan pola genap, ganjil, dan siklus indeks.',
+        },
+        {
+          'name': 'Gerbang Boolean',
+          'concept': 'Logika AND, OR, dan NOT',
+          'desc': 'Menggabungkan beberapa pernyataan logika guna menentukan kebenaran syarat sebelum aksi dijalankan.',
+        },
+        {
+          'name': 'Prioritas Ekspresi',
+          'concept': 'Urutan Evaluasi Operator',
+          'desc': 'Menyelesaikan perhitungan berpangkat, perkalian, dan pembagian sebelum penjumlahan sesuai kaidah komputasi.',
+        },
+      ],
     },
     {
       'name': 'ADA',
-      'title': 'The Logic Weaver',
+      'title': 'Arsitek Percabangan',
       'role': 'MAGE',
-      'quote': '"Logika adalah sihir yang membentuk realitas digital."',
-      'desc':
-          'Penyihir algoritma yang mampu memanipulasi struktur data dan variabel dari jarak jauh.',
+      'quote': '"Percabangan logika mengarahkan program merespons setiap kemungkinan."',
+      'desc': 'Karakter spesialis struktur kontrol keputusan yang memetakan alur program menggunakan pernyataan kondisional tunggal maupun majemuk.',
       'durability': 0.40,
       'offense': 0.85,
       'skill_effects': 0.90,
@@ -68,14 +108,35 @@ class _CharacterScreenState extends State<CharacterScreen> {
       'is_equipped': false,
       'color': const Color(0xFF8B5CF6),
       'image': 'assets/images/player/char_3.png',
+      'skills': [
+        {
+          'name': 'Analisis Kondisi',
+          'concept': 'Evaluasi Truthy & Falsy',
+          'desc': 'Mengenali nilai seperti 0, null, dan string kosong sebagai kondisi salah dalam pengujian logika.',
+        },
+        {
+          'name': 'Seleksi Biner',
+          'concept': 'Struktur Kontrol if-else',
+          'desc': 'Memisahkan alur eksekusi menjadi dua cabang alternatif berdasarkan hasil pengujian suatu kondisi.',
+        },
+        {
+          'name': 'Seleksi Bertingkat',
+          'concept': 'Percabangan else if',
+          'desc': 'Mengevaluasi serangkaian rentang syarat secara berurutan hingga menemukan kondisi pertama yang terpenuhi.',
+        },
+        {
+          'name': 'Pemetaan Kasus',
+          'concept': 'Struktur switch-case',
+          'desc': 'Mengelompokkan pencocokan nilai diskret secara rapi dilengkapi pernyataan break untuk menghentikan eksekusi.',
+        },
+      ],
     },
     {
       'name': 'VECTOR',
-      'title': 'The Array Sniper',
+      'title': 'Pengelola Struktur Larik',
       'role': 'MARKSMAN',
-      'quote': '"Akurasi indeks adalah kunci dari setiap eksekusi."',
-      'desc':
-          'Penembak jitu yang memanfaatkan array untuk menargetkan banyak bug sekaligus.',
+      'quote': '"Pengindeksan yang akurat memudahkan pengolahan data dalam jumlah besar."',
+      'desc': 'Karakter yang mendalami pengelolaan kumpulan data terurut melalui struktur array beserta metode manipulasi elemennya.',
       'durability': 0.40,
       'offense': 0.85,
       'skill_effects': 0.60,
@@ -85,14 +146,35 @@ class _CharacterScreenState extends State<CharacterScreen> {
       'is_equipped': false,
       'color': const Color(0xFF3B82F6),
       'image': 'assets/images/player/char_4.png',
+      'skills': [
+        {
+          'name': 'Indeks Berbasis Nol',
+          'concept': 'Pengalamatan Elemen Array',
+          'desc': 'Mengakses dan memperbarui elemen pertama mulai dari indeks 0 serta memantau panjang larik melalui properti length.',
+        },
+        {
+          'name': 'Ekspansi Larik',
+          'concept': 'Metode push & unshift',
+          'desc': 'Menambahkan elemen baru pada posisi akhir atau awal larik secara dinamis sesuai kebutuhan data.',
+        },
+        {
+          'name': 'Reduksi Elemen',
+          'concept': 'Metode pop & shift',
+          'desc': 'Menghapus elemen terujung atau terdepan dari larik untuk menjaga keteraturan struktur antrean dan tumpukan.',
+        },
+        {
+          'name': 'Pencarian Indeks',
+          'concept': 'Metode indexOf',
+          'desc': 'Menemukan posisi elemen tertentu di dalam larik dan mengembalikan nilai -1 apabila data tidak ditemukan.',
+        },
+      ],
     },
     {
       'name': 'RUBY',
-      'title': 'The Crimson Blade',
+      'title': 'Pengendali Iterasi',
       'role': 'FIGHTER',
-      'quote': '"Eksekusi cepat, tanpa memory leak."',
-      'desc':
-          'Petarung tangkas yang mengeksekusi perulangan (loop) dengan sangat cepat.',
+      'quote': '"Perulangan yang efisien meringkas ribuan instruksi menjadi satu blok."',
+      'desc': 'Karakter yang berfokus pada otomatisasi proses berulang dengan kontrol batas iterasi untuk mencegah pengulangan tak terbatas.',
       'durability': 0.80,
       'offense': 0.85,
       'skill_effects': 0.40,
@@ -102,14 +184,35 @@ class _CharacterScreenState extends State<CharacterScreen> {
       'is_equipped': false,
       'color': const Color(0xFFE11D48),
       'image': 'assets/images/player/char_5.png',
+      'skills': [
+        {
+          'name': 'Batas Terminasi',
+          'concept': 'Pencegahan Infinite Loop',
+          'desc': 'Memastikan variabel pencacah selalu berubah menuju syarat berhenti agar proses komputasi tidak macet.',
+        },
+        {
+          'name': 'Siklus Terukur',
+          'concept': 'Perulangan for',
+          'desc': 'Menjalankan blok instruksi dengan jumlah pengulangan pasti melalui inisialisasi, kondisi, dan pembaruan pencacah.',
+        },
+        {
+          'name': 'Iterasi Kondisional',
+          'concept': 'Perulangan while & do-while',
+          'desc': 'Mengulang instruksi selama kondisi bernilai benar, termasuk eksekusi minimal satu kali pada struktur do-while.',
+        },
+        {
+          'name': 'Interupsi Alur',
+          'concept': 'Pernyataan break & continue',
+          'desc': 'Menghentikan perulangan lebih awal atau melewati satu tahap iterasi ketika kriteria tertentu tercapai.',
+        },
+      ],
     },
     {
       'name': 'GRACE',
-      'title': 'The Debug Healer',
+      'title': 'Spesialis Fungsi & Debug',
       'role': 'SUPPORT',
-      'quote': '"Setiap error mematikan pasti ada solusinya."',
-      'desc':
-          'Spesialis pemulihan yang mampu memperbaiki memory leak dan menyembuhkan tim.',
+      'quote': '"Modularitas fungsi membuat kesalahan program mudah ditelusuri dan diperbaiki."',
+      'desc': 'Karakter pendukung yang menekankan pemecahan masalah ke dalam fungsi modular serta penanganan eksepsi saat terjadi galat.',
       'durability': 0.60,
       'offense': 0.30,
       'skill_effects': 0.95,
@@ -119,14 +222,35 @@ class _CharacterScreenState extends State<CharacterScreen> {
       'is_equipped': false,
       'color': const Color(0xFF06B6D4),
       'image': 'assets/images/player/char_6.png',
+      'skills': [
+        {
+          'name': 'Isolasi Galat',
+          'concept': 'Penanganan Eksepsi (try-catch)',
+          'desc': 'Menangkap kesalahan saat program berjalan agar aplikasi tetap stabil dan dapat memberikan umpan balik.',
+        },
+        {
+          'name': 'Modularisasi Kode',
+          'concept': 'Deklarasi & Nilai Kembalian (return)',
+          'desc': 'Membungkus logika berulang menjadi fungsi terpisah yang dapat dipanggil kembali beserta nilai keluarannya.',
+        },
+        {
+          'name': 'Parameter Bawaan',
+          'concept': 'Argumen & Default Parameter',
+          'desc': 'Menetapkan nilai cadangan pada parameter fungsi guna mencegah hasil undefined saat argumen tidak diisi.',
+        },
+        {
+          'name': 'Finalisasi Blok',
+          'concept': 'Pernyataan finally',
+          'desc': 'Menjamin blok penutup tetap dieksekusi baik ketika proses berhasil maupun saat terjadi pengecualian.',
+        },
+      ],
     },
     {
       'name': 'LINUS',
-      'title': 'The Kernel Sage',
+      'title': 'Pengembang Objek & String',
       'role': 'SUPPORT',
-      'quote': '"Pondasi yang kuat menghasilkan sistem yang kebal."',
-      'desc':
-          'Penasihat bijak yang memperkuat pertahanan sistem operasi dari serangan fatal.',
+      'quote': '"Representasi objek yang baik mencerminkan struktur sistem secara nyata."',
+      'desc': 'Karakter yang mendalami pemodelan data berbasis objek, metode internal, konteks kata kunci this, dan pengolahan data teks.',
       'durability': 0.80,
       'offense': 0.40,
       'skill_effects': 0.85,
@@ -136,14 +260,35 @@ class _CharacterScreenState extends State<CharacterScreen> {
       'is_equipped': false,
       'color': const Color(0xFFD97706),
       'image': 'assets/images/player/char_7.png',
+      'skills': [
+        {
+          'name': 'Enkapsulasi Properti',
+          'concept': 'Struktur Objek (Key-Value)',
+          'desc': 'Menghimpun atribut dan nilai terkait ke dalam satu entitas objek agar pengelolaan data lebih terorganisasi.',
+        },
+        {
+          'name': 'Akses Notasi',
+          'concept': 'Dot & Bracket Notation',
+          'desc': 'Membaca dan mengubah nilai properti objek secara statis maupun dinamis melalui nama kunci properti.',
+        },
+        {
+          'name': 'Konteks Metode',
+          'concept': 'Referensi Kata Kunci this',
+          'desc': 'Merujuk langsung pada properti milik objek pemanggil saat mengeksekusi metode di dalam objek.',
+        },
+        {
+          'name': 'Normalisasi Teks',
+          'concept': 'Metode String (trim, split, toUpperCase)',
+          'desc': 'Membersihkan spasi berlebih, memecah karakter pemisah, dan menyeragamkan format huruf pada data string.',
+        },
+      ],
     },
     {
       'name': 'MONGO',
-      'title': 'The Data Titan',
+      'title': 'Spesialis Struktur Data Modern',
       'role': 'TANK',
-      'quote': '"Data yang masif membutuhkan pertahanan mutlak."',
-      'desc':
-          'Raksasa penyimpan database yang mampu menahan serangan infinite loop tanpa crash.',
+      'quote': '"Struktur data yang kokoh menopang pengolahan informasi skala luas."',
+      'desc': 'Karakter dengan ketahanan tinggi yang menguasai kombinasi array of objects, fungsi panah modern, rekursi, dan agregasi data.',
       'durability': 0.95,
       'offense': 0.40,
       'skill_effects': 0.40,
@@ -153,6 +298,28 @@ class _CharacterScreenState extends State<CharacterScreen> {
       'is_equipped': false,
       'color': const Color(0xFF475569),
       'image': 'assets/images/player/char_8.png',
+      'skills': [
+        {
+          'name': 'Koleksi Terstruktur',
+          'concept': 'Array of Objects',
+          'desc': 'Menyimpan daftar entitas data kompleks secara berindeks sehingga mudah ditelusuri per atribut.',
+        },
+        {
+          'name': 'Sintaks Ringkas',
+          'concept': 'Arrow Function (ES6)',
+          'desc': 'Menulis fungsi secara ringkas menggunakan tanda panah (=>) dengan pengembalian nilai implisit.',
+        },
+        {
+          'name': 'Agregasi Nilai',
+          'concept': 'Metode reduce pada Larik',
+          'desc': 'Mengakumulasi seluruh elemen array menjadi satu nilai akhir seperti penjumlahan total atau ringkasan data.',
+        },
+        {
+          'name': 'Ekspansi Immutabel',
+          'concept': 'Spread Operator (...)',
+          'desc': 'Menyalin dan menggabungkan elemen larik ke larik baru tanpa mengubah data sumber aslinya.',
+        },
+      ],
     },
   ];
 
@@ -179,7 +346,6 @@ class _CharacterScreenState extends State<CharacterScreen> {
         hero['is_locked'] = false;
       }
 
-      // Sinkronkan hero aktif dari penyimpanan permanen GlobalState
       final bool isActive = heroName == activeHero;
       hero['is_equipped'] = isActive;
       if (isActive) {
@@ -201,16 +367,16 @@ class _CharacterScreenState extends State<CharacterScreen> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text("Berhasil membuka $heroName!"),
-          backgroundColor: Colors.green,
+          content: Text('Berhasil membuka karakter $heroName.'),
+          backgroundColor: const Color(0xFF10B981),
           duration: const Duration(seconds: 2),
         ),
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text("Koin emas tidak cukup! Butuh $price koin."),
-          backgroundColor: Colors.redAccent,
+          content: Text('Saldo koin belum mencukupi. Diperlukan $price koin.'),
+          backgroundColor: const Color(0xFFEF4444),
           duration: const Duration(seconds: 2),
         ),
       );
@@ -229,14 +395,11 @@ class _CharacterScreenState extends State<CharacterScreen> {
       selectedHero['is_equipped'] = true;
     });
 
-    // Simpan permanen hero aktif ke GlobalState
     GlobalState.instance.equipHero(heroName, heroImage);
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
-          "$heroName kini digunakan sebagai pahlawan utama!",
-        ),
+        content: Text('$heroName ditetapkan sebagai karakter aktif.'),
         backgroundColor: const Color(0xFF3B82F6),
         duration: const Duration(seconds: 2),
       ),
@@ -260,7 +423,9 @@ class _CharacterScreenState extends State<CharacterScreen> {
           ClipRect(
             child: BackdropFilter(
               filter: ImageFilter.blur(sigmaX: 18.0, sigmaY: 18.0),
-              child: Container(color: const Color(0xFF0F172A).withOpacity(0.6)),
+              child: Container(
+                color: const Color(0xFF0F172A).withValues(alpha: 0.6),
+              ),
             ),
           ),
           SafeArea(
@@ -276,7 +441,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
                         child: Container(
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.1),
+                            color: Colors.white.withValues(alpha: 0.1),
                             shape: BoxShape.circle,
                             border: Border.all(color: Colors.white24, width: 1),
                           ),
@@ -304,10 +469,10 @@ class _CharacterScreenState extends State<CharacterScreen> {
                           vertical: 8,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.4),
+                          color: Colors.black.withValues(alpha: 0.4),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                            color: Colors.yellow.withOpacity(0.5),
+                            color: Colors.yellow.withValues(alpha: 0.5),
                             width: 1,
                           ),
                         ),
@@ -335,7 +500,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
                         height: 40,
                         padding: const EdgeInsets.symmetric(horizontal: 8),
                         decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.3),
+                          color: Colors.black.withValues(alpha: 0.3),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(color: Colors.white24, width: 1),
                         ),
@@ -434,9 +599,10 @@ class _CharacterScreenState extends State<CharacterScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.15),
+            color: Colors.black.withValues(alpha: 0.12),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),
@@ -450,9 +616,9 @@ class _CharacterScreenState extends State<CharacterScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
-                color: heroColor.withOpacity(0.15),
+                color: heroColor.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(6),
-                border: Border.all(color: heroColor.withOpacity(0.3)),
+                border: Border.all(color: heroColor.withValues(alpha: 0.3)),
               ),
               child: Text(
                 heroRole,
@@ -486,10 +652,8 @@ class _CharacterScreenState extends State<CharacterScreen> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F9),
-                border: const Border(
-                  left: BorderSide(color: Color(0xFFCBD5E1), width: 3),
-                ),
+                color: const Color(0xFFF8FAFC),
+                border: Border(left: BorderSide(color: heroColor, width: 3)),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
@@ -498,6 +662,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
                   fontSize: 11,
                   fontStyle: FontStyle.italic,
                   color: Color(0xFF475569),
+                  height: 1.4,
                 ),
               ),
             ),
@@ -536,10 +701,10 @@ class _CharacterScreenState extends State<CharacterScreen> {
             Text(
               heroDesc,
               style: const TextStyle(
-                fontSize: 11,
+                fontSize: 11.5,
                 fontWeight: FontWeight.w500,
-                color: Color(0xFF64748B),
-                height: 1.5,
+                color: Color(0xFF475569),
+                height: 1.55,
               ),
             ),
           ],
@@ -612,7 +777,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: heroColor.withOpacity(0.3),
+                        color: heroColor.withValues(alpha: 0.3),
                         blurRadius: 50,
                         spreadRadius: 10,
                       ),
@@ -693,92 +858,161 @@ class _CharacterScreenState extends State<CharacterScreen> {
   Widget _buildSkillsPanel(Map hero) {
     final bool isLocked = hero['is_locked'] as bool;
     final Color heroColor = hero['color'] as Color;
+    final List skills = hero['skills'] as List;
+    final Map activeSkill = skills[_selectedSkillIndex] as Map;
+    final String skillName = activeSkill['name'] as String;
+    final String skillConcept = activeSkill['concept'] as String;
+    final String skillDesc = activeSkill['desc'] as String;
 
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.15),
+            color: Colors.black.withValues(alpha: 0.12),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'KEMAMPUAN (SKILLS)',
-            style: TextStyle(
-              fontSize: 10,
-              fontWeight: FontWeight.w800,
-              color: Color(0xFF94A3B8),
-              letterSpacing: 1,
-            ),
-          ),
-          const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              _buildSkillTab(
-                0,
-                Icons.auto_awesome_rounded,
-                'PASIF',
-                heroColor,
-              ),
-              _buildSkillTab(1, Icons.gavel_rounded, 'S1', heroColor),
-              _buildSkillTab(2, Icons.shield_rounded, 'S2', heroColor),
-              _buildSkillTab(3, Icons.bolt_rounded, 'S3', heroColor),
-            ],
-          ),
-          const SizedBox(height: 32),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-            decoration: BoxDecoration(
-              color: isLocked
-                  ? const Color(0xFFF1F5F9)
-                  : heroColor.withOpacity(0.15),
-              borderRadius: BorderRadius.circular(6),
-            ),
-            child: Text(
-              _selectedSkillIndex == 0 ? 'PASIF' : 'AKTIF',
+      child: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'KOMPETENSI & KEMAMPUAN',
               style: TextStyle(
                 fontSize: 10,
-                fontWeight: FontWeight.w900,
-                color: isLocked ? const Color(0xFF94A3B8) : heroColor,
+                fontWeight: FontWeight.w800,
+                color: Color(0xFF94A3B8),
                 letterSpacing: 1,
               ),
             ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            isLocked
-                ? 'Kemampuan Rahasia'
-                : (_selectedSkillIndex == 0
-                      ? 'Clean Code'
-                      : 'Skill Name $_selectedSkillIndex'),
-            style: const TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w900,
-              color: Color(0xFF1E293B),
+            const SizedBox(height: 16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                _buildSkillTab(
+                  0,
+                  Icons.auto_awesome_rounded,
+                  'PASIF',
+                  heroColor,
+                ),
+                _buildSkillTab(1, Icons.code_rounded, 'S1', heroColor),
+                _buildSkillTab(2, Icons.shield_rounded, 'S2', heroColor),
+                _buildSkillTab(3, Icons.bolt_rounded, 'S3', heroColor),
+              ],
             ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            isLocked
-                ? 'Selesaikan lebih banyak modul dan kuis untuk membuka identitas serta kemampuan hero ini secara lengkap.'
-                : 'Setiap kali menjawab kuis tanpa kesalahan, regenerasi nyawa meningkat sebesar 15% pada level tersebut.',
-            style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
-              color: Color(0xFF64748B),
-              height: 1.5,
+            const SizedBox(height: 24),
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: isLocked
+                        ? const Color(0xFFF1F5F9)
+                        : heroColor.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Text(
+                    _selectedSkillIndex == 0 ? 'PASIF' : 'AKTIF',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w900,
+                      color: isLocked ? const Color(0xFF94A3B8) : heroColor,
+                      letterSpacing: 1,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                if (isLocked)
+                  const Icon(
+                    Icons.lock_outline_rounded,
+                    size: 14,
+                    color: Color(0xFF94A3B8),
+                  ),
+              ],
             ),
-          ),
-        ],
+            const SizedBox(height: 12),
+            Text(
+              isLocked ? 'Kompetensi Terkunci' : skillName,
+              style: const TextStyle(
+                fontSize: 19,
+                fontWeight: FontWeight.w900,
+                color: Color(0xFF1E293B),
+              ),
+            ),
+            const SizedBox(height: 12),
+            // Kotak Fokus Konsep Materi (Gaya Clean EdTech)
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                color: const Color(0xFFF8FAFC),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: const Color(0xFFE2E8F0)),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.school_rounded,
+                    size: 16,
+                    color: isLocked ? const Color(0xFF94A3B8) : heroColor,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'FOKUS MATERI',
+                          style: TextStyle(
+                            fontSize: 8.5,
+                            fontWeight: FontWeight.w800,
+                            color: Color(0xFF94A3B8),
+                            letterSpacing: 0.8,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          isLocked
+                              ? 'Buka karakter untuk melihat materi'
+                              : skillConcept,
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: isLocked
+                                ? const Color(0xFF94A3B8)
+                                : const Color(0xFF1E293B),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              isLocked
+                  ? 'Buka karakter menggunakan koin dari penyelesaian level, kuis, atau misi harian untuk mempelajari detail kompetensi dan penerapannya.'
+                  : skillDesc,
+              style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+                color: Color(0xFF475569),
+                height: 1.55,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -792,13 +1026,15 @@ class _CharacterScreenState extends State<CharacterScreen> {
     final isSelected = _selectedSkillIndex == index;
     return InkWell(
       onTap: () => setState(() => _selectedSkillIndex = index),
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(14),
       child: Container(
-        width: 65,
-        height: 65,
+        width: 60,
+        height: 60,
         decoration: BoxDecoration(
-          color: isSelected ? activeColor.withOpacity(0.1) : Colors.white,
-          borderRadius: BorderRadius.circular(16),
+          color: isSelected
+              ? activeColor.withValues(alpha: 0.1)
+              : const Color(0xFFF8FAFC),
+          borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: isSelected ? activeColor : const Color(0xFFE2E8F0),
             width: isSelected ? 2 : 1,
@@ -810,14 +1046,14 @@ class _CharacterScreenState extends State<CharacterScreen> {
             Icon(
               icon,
               color: isSelected ? activeColor : const Color(0xFF94A3B8),
-              size: 24,
+              size: 22,
             ),
             const SizedBox(height: 4),
             Text(
               label,
               style: TextStyle(
                 fontSize: 9,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w800,
                 color: isSelected ? activeColor : const Color(0xFF94A3B8),
               ),
             ),
@@ -827,11 +1063,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
     );
   }
 
-  Widget _buildHeroAvatar(
-    Map hero,
-    bool isSelected,
-    int index,
-  ) {
+  Widget _buildHeroAvatar(Map hero, bool isSelected, int index) {
     final Color heroColor = hero['color'] as Color;
     final bool isLocked = hero['is_locked'] as bool;
     final bool isEquipped = hero['is_equipped'] as bool;
@@ -855,7 +1087,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
           ),
           boxShadow: [
             if (isSelected)
-              BoxShadow(color: heroColor.withOpacity(0.4), blurRadius: 8),
+              BoxShadow(color: heroColor.withValues(alpha: 0.4), blurRadius: 8),
           ],
         ),
         child: Stack(
@@ -902,7 +1134,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
                 right: 6,
                 child: Icon(
                   Icons.lock_rounded,
-                  color: const Color(0xFFEF4444).withOpacity(0.8),
+                  color: const Color(0xFFEF4444).withValues(alpha: 0.8),
                   size: 12,
                 ),
               ),
